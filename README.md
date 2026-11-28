@@ -1,8 +1,10 @@
 # BookCart Testing
 
-**Original Repository:** https://github.com/AnkitSharma-007/BookCart
+**Original Repository:** [BookCart](https://github.com/AnkitSharma-007/BookCart)
 
-**Original Author** : https://github.com/AnkitSharma-007
+**Original Author**: [Ankit Sharma](https://github.com/AnkitSharma-007)
+
+**Project Purpose**: This repository is dedicated to learning and practicing software testing based on the original BookCart application, with a focus on exploring functionality, identifying defects, and improving software quality.
 
 # Concepts Covered
 
@@ -11,14 +13,14 @@
 # Prerequisites
 - Visual Studio 2022 
 - SQL Server 
-- .NET Core 8.0 SDK or above
-- Node.Js V22.0 or above
+- .NET Core 9.0 SDK or above
+- Node.js V22.0 or above
 
 # Steps to run the app
 1. Clone the Repo
-2. Scaffold the database using the [DBScript]()
-3. Put your own connection string in [appsettings.json]() file.
+2. Scaffold the database using the [DBScript](https://github.com/minenko-mykola/bookcart-testing/blob/master/DBScript/BookDB.txt)
+3. Put your own connection string in [appsettings.json](https://github.com/minenko-mykola/bookcart-testing/blob/master/BookCart/appsettings.json) file.
 4. Build and launch the application from Visual Studio.
 
 # License
-This project retains the original [MIT](https://github.com/AnkitSharma-007/BookCart/blob/master/LICENSE) license
+This project retains the original [MIT](https://github.com/AnkitSharma-007/BookCart/blob/master/LICENSE) license.
