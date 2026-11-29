@@ -21,22 +21,22 @@ namespace BookCart.DataAccess
             }
         }
 
-        public int AddBook(Book book)
+        public bool AddBook(Book book)
         {
             try
             {
                 _dbContext.Book.Add(book);
                 _dbContext.SaveChanges();
 
-                return 1;
+                return true;
             }
             catch
             {
-                throw;
+                return false;
             }
         }
 
-        public int UpdateBook(Book book)
+        public bool UpdateBook(Book book)
         {
             try
             {
@@ -53,11 +53,11 @@ namespace BookCart.DataAccess
                 _dbContext.Entry(book).State = EntityState.Modified;
                 _dbContext.SaveChanges();
 
-                return 1;
+                return true;
             }
             catch
             {
-                throw;
+                return false;
             }
         }
 

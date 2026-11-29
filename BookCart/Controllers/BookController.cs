@@ -83,7 +83,7 @@ namespace BookCart.Controllers
         /// <returns></returns>
         [HttpPost, DisableRequestSizeLimit]
         [Authorize(Policy = UserRoles.Admin)]
-        public int Post()
+        public bool Post()
         {
             Book book = JsonConvert.DeserializeObject<Book>(Request.Form["bookFormData"].ToString());
 
@@ -115,7 +115,7 @@ namespace BookCart.Controllers
         /// <returns></returns>
         [HttpPut]
         [Authorize(Policy = UserRoles.Admin)]
-        public int Put()
+        public bool Put()
         {
             Book book = JsonConvert.DeserializeObject<Book>(Request.Form["bookFormData"].ToString());
             if (Request.Form.Files.Count > 0)

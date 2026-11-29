@@ -7,8 +7,8 @@ namespace BookCart.Interfaces
     public interface IBookService
     {
         List<Book> GetAllBooks();
-        int AddBook(Book book);
-        int UpdateBook(Book book);
+        bool AddBook(Book book);
+        bool UpdateBook(Book book);
         Book GetBookData(int bookId);
         string DeleteBook(int bookId);
         List<Categories> GetCategories();
