@@ -69,4 +69,20 @@ export class CustomValidationService {
       }, 1000);
     });
   }
+
+  trimmingValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+
+      if (typeof value !== 'string') {
+        return null;
+      }
+
+      if (value.trim().length > 0 || value.length == 0) {
+        return null;
+      } else {
+        return { whitespace: true };
+      }
+    };
+  }
 }

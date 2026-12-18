@@ -19,33 +19,41 @@
       <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
         <mat-form-field class="w-100 mt-1" appearance="outline">
           <mat-label>Username</mat-label>
-          <input
-            matInput
-            placeholder="Username"
-            formControlName="username"
-            required
-          />
+          <input matInput
+                 placeholder="Username"
+                 formControlName="username"
+                 required />
           @if ( loginFormControl.username.touched &&
           loginFormControl.username.errors?.['required'] ) {
           <mat-error>Username is required</mat-error>
+          }
+          @if (loginFormControl.username.touched &&
+          loginFormControl.username.errors?.['whitespace'] )
+          {
+          <mat-error>Username must contain at least one non-whitespace character.</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field class="w-100 mt-1" appearance="outline">
           <mat-label>Password</mat-label>
-          <input
-            matInput
-            placeholder="Password"
-            formControlName="password"
-            [type]="showPassword ? 'text' : 'password'"
-            required
-          />
-          <mat-icon matSuffix (click)="showPassword = !showPassword">{{
+          <input matInput
+                 placeholder="Password"
+                 formControlName="password"
+                 [type]="showPassword ? 'text' : 'password'"
+                 required />
+          <mat-icon matSuffix (click)="showPassword = !showPassword">
+            {{
             showPassword ? "visibility" : "visibility_off"
-          }}</mat-icon>
+            }}
+          </mat-icon>
           @if ( loginFormControl.password.touched &&
           loginFormControl.password.errors?.['required'] ) {
           <mat-error>Password is required</mat-error>
+          }
+          @if (loginFormControl.password.touched &&
+          loginFormControl.password.errors?.['whitespace'] )
+          {
+          <mat-error>Password must contain at least one non-whitespace character.</mat-error>
           }
         </mat-form-field>
         <mat-card-actions align="end" class="p-0">

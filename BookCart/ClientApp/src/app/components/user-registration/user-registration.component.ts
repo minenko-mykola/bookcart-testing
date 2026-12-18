@@ -64,11 +64,11 @@ export class UserRegistrationComponent {
 
   registrationForm: FormGroup<UserRegistrationForm> = this.formBuilder.group(
     {
-      firstName: new FormControl("", Validators.required),
-      lastName: new FormControl("", Validators.required),
+      firstName: new FormControl("", [Validators.required,this.customValidation.trimmingValidator()]),
+      lastName: new FormControl("", [Validators.required, this.customValidation.trimmingValidator()]),
       userName: new FormControl(
         "",
-        [Validators.required],
+        [Validators.required,this.customValidation.trimmingValidator()],
         this.customValidation.userNameValidator.bind(this.customValidation)
       ),
       password: new FormControl(

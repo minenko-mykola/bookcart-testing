@@ -35,6 +35,7 @@ import { LoginForm } from "src/app/models/loginForm";
 import { UserLogin } from "src/app/models/userLogin";
 import { login, resetLoginFormError } from "src/app/state/actions/auth.actions";
 import { selectLoginError } from "src/app/state/selectors/auth.selectors";
+import { CustomValidationService } from "../../services/custom-validation.service";
 
 @Component({
     selector: "app-login",
@@ -63,10 +64,11 @@ import { selectLoginError } from "src/app/state/selectors/auth.selectors";
 export class LoginComponent implements OnInit {
   private readonly store = inject(Store);
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly customValidation = inject(CustomValidationService);
 
   protected loginForm: FormGroup<LoginForm> = this.formBuilder.group({
-    username: this.formBuilder.control("", Validators.required),
-    password: this.formBuilder.control("", Validators.required),
+    username: this.formBuilder.control("", [Validators.required, this.customValidation.trimmingValidator()]),
+    password: this.formBuilder.control("", [Validators.required, this.customValidation.trimmingValidator()]),
   });
   showPassword = false;
 

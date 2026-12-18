@@ -13,40 +13,42 @@
       <form [formGroup]="registrationForm" (ngSubmit)="registerUser()">
         <mat-form-field class="w-100" appearance="outline">
           <mat-label>First name</mat-label>
-          <input
-            matInput
-            placeholder="First name"
-            formControlName="firstName"
-            required
-          />
+          <input matInput
+                 placeholder="First name"
+                 formControlName="firstName"
+                 required />
           @if ( registrationFormControl.firstName.touched &&
           registrationFormControl.firstName.errors?.required ) {
           <mat-error>First Name is required</mat-error>
+          }
+          @if ( registrationFormControl.firstName.touched &&
+          registrationFormControl.firstName.errors?.['whitespace'] ) {
+          <mat-error>First Name must contain at least one non-whitespace character</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field class="w-100" appearance="outline">
           <mat-label>Last name</mat-label>
-          <input
-            matInput
-            placeholder="Last Name"
-            formControlName="lastName"
-            required
-          />
+          <input matInput
+                 placeholder="Last Name"
+                 formControlName="lastName"
+                 required />
           @if ( registrationFormControl.lastName.touched &&
           registrationFormControl.lastName.errors?.required ) {
           <mat-error>Last Name is required</mat-error>
+          }
+          @if ( registrationFormControl.lastName.touched &&
+          registrationFormControl.lastName.errors?.['whitespace'] ) {
+          <mat-error>Last Name must contain at least one non-whitespace character</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field class="w-100" appearance="outline">
           <mat-label>User name</mat-label>
-          <input
-            matInput
-            placeholder="User name"
-            formControlName="userName"
-            required
-          />
+          <input matInput
+                 placeholder="User name"
+                 formControlName="userName"
+                 required />
           @if ( registrationFormControl.userName.touched &&
           registrationFormControl.userName.errors?.required ) {
           <mat-error>User Name is required </mat-error>
@@ -54,20 +56,24 @@
           registrationFormControl.userName.errors?.userNameNotAvailable ) {
           <mat-error>User Name is not available</mat-error>
           }
+          @if ( registrationFormControl.userName.touched &&
+          registrationFormControl.userName.errors?.['whitespace'] ) {
+          <mat-error>User Name must contain at least one non-whitespace character</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field class="w-100" appearance="outline">
           <mat-label>Password</mat-label>
-          <input
-            matInput
-            placeholder="Password"
-            formControlName="password"
-            [type]="showPassword ? 'password' : 'text'"
-            required
-          />
-          <mat-icon matSuffix (click)="showPassword = !showPassword">{{
+          <input matInput
+                 placeholder="Password"
+                 formControlName="password"
+                 [type]="showPassword ? 'password' : 'text'"
+                 required />
+          <mat-icon matSuffix (click)="showPassword = !showPassword">
+            {{
             showPassword ? "visibility_off" : "visibility"
-          }}</mat-icon>
+            }}
+          </mat-icon>
           @if ( registrationFormControl.password.touched &&
           registrationFormControl.password.errors?.required ) {
           <mat-error>Password is required </mat-error>
@@ -78,31 +84,35 @@
             letter, 1 lowercase letter and 1 number
           </mat-error>
           }
+          @if ( registrationFormControl.password.touched &&
+          registrationFormControl.password.errors?.['whitespace'] ) {
+          <mat-error>Password must contain at least one non-whitespace character</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field class="w-100" appearance="outline">
           <mat-label>Confirm Password</mat-label>
-          <input
-            matInput
-            placeholder="Confirm Password"
-            formControlName="confirmPassword"
-            [type]="showConfirmPassword ? 'password' : 'text'"
-            required
-          />
-          <mat-icon
-            matSuffix
-            (click)="showConfirmPassword = !showConfirmPassword"
-          >
+          <input matInput
+                 placeholder="Confirm Password"
+                 formControlName="confirmPassword"
+                 [type]="showConfirmPassword ? 'password' : 'text'"
+                 required />
+          <mat-icon matSuffix
+                    (click)="showConfirmPassword = !showConfirmPassword">
             {{
               showConfirmPassword ? "visibility_off" : "visibility"
-            }}</mat-icon
-          >
+            }}
+          </mat-icon>
           @if ( registrationFormControl.confirmPassword.touched &&
           registrationFormControl.confirmPassword.errors?.required ) {
           <mat-error>Password is required </mat-error>
           } @if ( registrationFormControl.confirmPassword.touched &&
           registrationFormControl.confirmPassword.errors?.passwordMismatch ) {
           <mat-error> Password do not match </mat-error>
+          }
+          @if ( registrationFormControl.confirmPassword.touched &&
+          registrationFormControl.confirmPassword.errors?.['whitespace'] ) {
+          <mat-error>Password must contain at least one non-whitespace character</mat-error>
           }
         </mat-form-field>
 
