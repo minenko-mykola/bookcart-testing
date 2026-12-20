@@ -22,5 +22,9 @@
 3. Put your own connection string in [appsettings.json](https://github.com/minenko-mykola/bookcart-testing/blob/master/BookCart/appsettings.json) file.
 4. Build and launch the application from Visual Studio.
 
+# Documentation
+
+- [Software Requirements Specification (SRS)](documentation/software-requirements-specification.docx)
+
 # License
 This project retains the original [MIT](https://github.com/AnkitSharma-007/BookCart/blob/master/LICENSE) license.
