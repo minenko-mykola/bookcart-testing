@@ -28,6 +28,7 @@ import { addBook, updateBook } from "src/app/state/actions/book.actions";
 import { loadCategories } from "src/app/state/actions/categories.actions";
 import { selectCurrentBookDetails } from "src/app/state/selectors/book.selectors";
 import { selectCategories } from "src/app/state/selectors/categories.selectors";
+import { CustomValidationService } from "../../../services/custom-validation.service";
 
 @Component({
     selector: "app-book-form",
@@ -59,16 +60,17 @@ export class BookFormComponent {
   private readonly snackBarService = inject(SnackbarService);
   private readonly formData = new FormData();
   private readonly store = inject(Store);
+  private readonly customValidator = inject(CustomValidationService);
 
   coverImagePath;
   files;
 
   bookForm = this.fb.group({
     bookId: 0,
-    title: ["", Validators.required],
-    author: ["", Validators.required],
-    category: ["", Validators.required],
-    price: ["", [Validators.required, Validators.min(0)]],
+    title: ["", [Validators.required, this.customValidator.trimmingValidator()]],
+    author: ["", [Validators.required, this.customValidator.trimmingValidator()]],
+    category: ["", [Validators.required, this.customValidator.trimmingValidator()]],
+    price: ["", [Validators.required, Validators.min(0.01)]],
   });
 
   bookFormData$ = combineLatest([

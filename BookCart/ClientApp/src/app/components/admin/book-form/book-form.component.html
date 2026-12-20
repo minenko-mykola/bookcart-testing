@@ -16,29 +16,33 @@
           >
             <mat-form-field class="w-100" appearance="outline">
               <mat-label>Title</mat-label>
-              <input
-                matInput
-                placeholder="Title"
-                formControlName="title"
-                required
-              />
+              <input matInput
+                     placeholder="Title"
+                     formControlName="title"
+                     required />
               @if ( bookFormControl.title.touched &&
-              bookFormControl.title.invalid ) {
+              bookFormControl.title.errors?.required ) {
               <mat-error>Title is required</mat-error>
+              }
+              @if ( bookFormControl.title.touched &&
+              bookFormControl.title.errors?.['whitespace'] ){
+                <mat-error>Title must contain at least one non-whitespace character</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field class="w-100" appearance="outline">
               <mat-label>Author</mat-label>
-              <input
-                matInput
-                placeholder="Author"
-                formControlName="author"
-                required
-              />
+              <input matInput
+                     placeholder="Author"
+                     formControlName="author"
+                     required />
               @if ( bookFormControl.author.touched &&
-              bookFormControl.author.invalid ) {
+              bookFormControl.author.errors?.required ) {
               <mat-error>Author name is required</mat-error>
+              }
+              @if ( bookFormControl.author.touched &&
+              bookFormControl.author.errors?.['whitespace'] ){
+              <mat-error>Author name must contain at least one non-whitespace character</mat-error>
               }
             </mat-form-field>
 
@@ -77,7 +81,7 @@
               <mat-error>Price is required</mat-error>
               } @if ( bookFormControl.price.touched &&
               bookFormControl.price.errors?.min ) {
-              <mat-error>Price cannot be less than 0 </mat-error>
+              <mat-error>Price cannot be less than 0.01 </mat-error>
               }
             </mat-form-field>
             <mat-card-actions align="end" class="p-0">
