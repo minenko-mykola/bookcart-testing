@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ../../BookCart
+      dockerfile: Dockerfile
+
+    networks:
+      - shared_network
+
+    volumes:
+      - data_protection_keys:/var/lib/data_protection_keys  
+
+    ports:
+      - '8080:8080'
+
+    develop:
+      watch:
+        - path: ../../BookCart
+          action: rebuild
+          
+
+volumes:
+  data_protection_keys:
+    name: data-protection-keys
+
+networks:
+  shared_network:    
+    driver: bridge  

@@ -1,0 +1,42 @@
+services:
+  bookcart_db:
+    image: mysql:8.0
+
+    restart: always
+
+    environment:
+      MYSQL_DATABASE: bookcart_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: "%"
+
+    ports:
+      - '3307:3306'
+
+    volumes:
+      # Uncomment to initialize the database from the SQL dump.
+      # - ./dumps/dump-bookcart_db-202612251644.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - bookcart_db_data:/var/lib/mysql
+
+    networks:
+      - shared_network
+
+    deploy:
+      resources:
+        limits:
+          cpus : "1"
+          memory : 1024M
+
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  bookcart_db_data:
+    name: bookcart-db-data
+
+networks:
+  shared_network:
+    driver: bridge

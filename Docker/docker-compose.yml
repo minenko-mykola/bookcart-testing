@@ -1,0 +1,5 @@
+name: bookcart-testing
+
+include:
+  - path: services/project.yml
+  - path: infrastructure/bookcart_db.yml
