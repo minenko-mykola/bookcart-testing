@@ -12,15 +12,17 @@
 
 # Prerequisites
 - Visual Studio 2022 
-- SQL Server 
-- .NET Core 9.0 SDK or above
-- Node.js V22.0 or above
+- Docker Desktop
 
 # Steps to run the app
 1. Clone the Repo
-2. Scaffold the database using the [DBScript](https://github.com/minenko-mykola/bookcart-testing/blob/master/DBScript/BookDB.txt)
-3. Put your own connection string in [appsettings.json](https://github.com/minenko-mykola/bookcart-testing/blob/master/BookCart/appsettings.json) file.
-4. Build and launch the application from Visual Studio.
+2. Scaffold the database using the [dump]() or uncomment [bookcart_db.yml]() to initialize the database from the SQL dump
+2. Navigate to the `/Docker` directory.
+3. Start the application using Docker Compose:
+
+   ```bash
+   docker compose up --build --watch
+   ```
 
 # Documentation
 
