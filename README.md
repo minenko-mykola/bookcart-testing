@@ -16,9 +16,10 @@
 
 # Steps to run the app
 1. Clone the Repo
-2. Scaffold the database using the [dump]() or uncomment [bookcart_db.yml]() to initialize the database from the SQL dump
-2. Navigate to the `/Docker` directory.
-3. Start the application using Docker Compose:
+2. Scaffold the database using the [dump](https://github.com/minenko-mykola/bookcart-testing/blob/master/Docker/dumps/dump-bookcart_db-202612251644.sql) 
+or uncomment [bookcart_db.yml](https://github.com/minenko-mykola/bookcart-testing/blob/master/Docker/infrastructure/bookcart_db.yml) volume to initialize the database from the SQL dump
+3. Navigate to the `/Docker` directory.
+4. Start the application using Docker Compose:
 
    ```bash
    docker compose up --build --watch
