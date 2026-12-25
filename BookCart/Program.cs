@@ -48,8 +48,16 @@ builder.Services.AddTransient<IOrderService, OrderDataAccessLayer>();
 builder.Services.AddTransient<IUserService, UserDataAccessLayer>();
 builder.Services.AddTransient<IWishlistService, WishlistDataAccessLayer>();
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var serverVersion = new MySqlServerVersion(new Version(8, 0, 46));
+
 builder.Services.AddDbContext<BookDBContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseMySql(connectionString, serverVersion)
+                // The following three options help with debugging, but should
+                // be changed or removed for production.
+                .LogTo(Console.WriteLine, LogLevel.Information)
+                .EnableSensitiveDataLogging()
+                .EnableDetailedErrors());
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 .AddJwtBearer(options =>
