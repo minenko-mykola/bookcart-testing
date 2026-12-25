@@ -9,7 +9,7 @@ import { Categories } from "../models/categories";
 })
 export class BookService {
   private readonly http = inject(HttpClient);
-  private readonly baseURL = "/api/book/";
+  private readonly baseURL = "/api/book";
 
   getAllBooks() {
     return this.http.get<Book[]>(this.baseURL);
