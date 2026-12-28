@@ -51,11 +51,26 @@ class SequelizeManager
         }
     }
 
-    async backup ()
+    async backupToInitial ()
+    {
+        await this.backupDatabase("../Docker/dumps/dump-bookcart_db_test-initial.sql");
+    }
+
+    async backupToEmpty()
+    {
+        await this.backupDatabase("../Docker/dumps/dump-bookcart_db_test-empty-db.sql")
+    }
+
+    async backupToSamePrice()
+    {
+        await this.backupDatabase("../Docker/dumps/dump-bookcart_db_test-the-same-price.sql")
+    }
+
+    async backupDatabase(filename)
     {
         try
         {
-            const file = readFileSync("../Docker/dumps/dump-bookcart_db_test-202612271702.sql","utf-8")
+            const file = readFileSync(filename,"utf-8")
 
             try {
                 await this.sequelize.query(file)

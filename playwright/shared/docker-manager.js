@@ -14,7 +14,7 @@ class DockerManager {
         this.process = spawn(
             'docker',
             ['compose', '-f', this.composeFile, 'up', '--build'],
-            { stdio: 'inherit' }
+            { stdio: 'ignore' }
         );
 
         this.process.on('exit', () => {
@@ -36,7 +36,7 @@ class DockerManager {
             const process = spawn(
                 'docker',
                 ['compose', '-f', this.composeFile, 'down'],
-                { stdio: 'inherit' }
+                { stdio: 'ignore' }
             );
 
             process.on('error', reject);
