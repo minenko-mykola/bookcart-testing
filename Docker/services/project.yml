@@ -8,7 +8,7 @@ services:
       - shared_network
 
     volumes:
-      - data_protection_keys:/var/lib/data_protection_keys  
+      - production_data_protection_keys:/var/lib/data_protection_keys  
 
     ports:
       - '8080:8080'
@@ -22,8 +22,8 @@ services:
       ASPNETCORE_ENVIRONMENT: Production # "Production" for production and "Testing" for testing
 
 volumes:
-  data_protection_keys:
-    name: data-protection-keys
+  production_data_protection_keys:
+    name: production-data-protection-keys
 
 networks:
   shared_network:    
