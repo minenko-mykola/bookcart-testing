@@ -19,7 +19,7 @@ services:
           action: rebuild
 
     environment:
-      ASPNETCORE_ENVIRONMENT: Testing # "Production" for production and "Testing" for testing
+      ASPNETCORE_ENVIRONMENT: Production # "Production" for production and "Testing" for testing
 
 volumes:
   data_protection_keys:
