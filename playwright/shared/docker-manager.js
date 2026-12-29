@@ -52,4 +52,4 @@ class DockerManager {
     }
 }
 
-export const dockerManager = new DockerManager("../Docker/docker-compose.yml");
+export const dockerManager = new DockerManager("../Docker/docker-compose.test.yml");
