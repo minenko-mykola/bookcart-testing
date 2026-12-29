@@ -22,7 +22,7 @@ or uncomment [bookcart_db.yml](https://github.com/minenko-mykola/bookcart-testin
 4. Start the application using Docker Compose:
 
    ```bash
-   docker compose up --build --watch
+   docker compose up -f docker-compose.yml --build --watch
    ```
 
 # Documentation
